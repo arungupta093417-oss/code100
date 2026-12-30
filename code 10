@@ -1,0 +1,33 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        // Loop continuously while there is input available
+        while (sc.hasNextInt()) {
+            int m = sc.nextInt();
+            int n = sc.nextInt();
+            
+            // Terminate the program if either number is less than or equal to 0
+            if (m <= 0 || n <= 0) {
+                break;
+            }
+            
+            // Determine the range boundaries
+            int start = Math.min(m, n);
+            int end = Math.max(m, n);
+            
+            int sum = 0;
+            for (int j = start; j <= end; j++) {
+                System.out.print(j + " ");
+                sum += j;
+            }
+            
+            // Print the sum and move to a new line for the next test case
+            System.out.println("sum =" + sum);
+        }
+        
+        sc.close();
+    }
+}
